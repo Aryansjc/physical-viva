@@ -1,0 +1,421 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz 4: Officials & Duties</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --radius: 16px;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-body); color: var(--text-main); margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        
+        /* Navbar */
+        .navbar { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; height: 70px; flex-shrink: 0; }
+        .navbar h1 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+        .back-link { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 4px; }
+        .back-link:hover { color: var(--primary); }
+        .timer { font-family: 'Inter', monospace; font-weight: 600; color: var(--primary); font-size: 1.1rem; background: #f1f5f9; padding: 4px 12px; border-radius: 100px; }
+        
+        /* Layout */
+        .main-container { display: flex; flex: 1; overflow: hidden; position: relative; }
+        .question-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        .question-card { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 40px; max-width: 800px; width: 100%; border: 1px solid var(--border); margin-bottom: 30px; }
+        .question-header { display: flex; justify-content: space-between; margin-bottom: 24px; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+        .question-text { font-size: 1.5rem; font-weight: 700; margin-bottom: 32px; color: var(--text-main); line-height: 1.4; }
+
+        /* Buttons */
+        .btn { padding: 12px 24px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; font-family: inherit; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { filter: brightness(90%); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: #f8fafc; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+
+        /* Answer Section */
+        .answer-section { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--border); display: none; animation: fadeIn 0.3s ease; }
+        .answer-section.visible { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .answer-text { font-size: 1.1rem; color: var(--text-main); margin-bottom: 24px; line-height: 1.6; }
+        .concepts-list { background: #f8fafc; padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary); margin-bottom: 24px; }
+        .concepts-list h4 { margin: 0 0 12px 0; color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .concepts-list ul { margin: 0; padding-left: 20px; color: var(--text-muted); }
+        .concepts-list li { margin-bottom: 4px; }
+
+        .controls { display: flex; gap: 12px; justify-content: center; }
+        .nav-controls { display: flex; width: 100%; max-width: 800px; justify-content: space-between; }
+
+        /* Sidebar */
+        .sidebar { width: 320px; background: var(--bg-card); border-left: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+        .sidebar-header { padding: 24px; border-bottom: 1px solid var(--border); }
+        .stats { display: flex; justify-content: space-around; }
+        .stat-item { text-align: center; }
+        .stat-value { font-weight: 800; font-size: 1.5rem; display: block; color: var(--text-main); }
+        .stat-label { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+
+        .palette { flex: 1; overflow-y: auto; padding: 24px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-content: start; }
+        .palette-btn { aspect-ratio: 1; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
+        .palette-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .palette-btn.active { border-color: var(--primary); background: white; box-shadow: 0 0 0 2px var(--primary); color: var(--primary); }
+        .palette-btn.correct { background: var(--success); color: white; border-color: var(--success); }
+        .palette-btn.incorrect { background: var(--danger); color: white; border-color: var(--danger); }
+        .palette-btn.visited { background: #e2e8f0; color: var(--text-main); }
+
+        /* Mobile Elements */
+        .menu-btn { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-main); padding: 8px; border-radius: 8px; transition: background-color 0.2s; } .menu-btn:hover { background-color: #f1f5f9; } .menu-btn svg { display: block; }
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 900; backdrop-filter: blur(2px); }
+        .close-sidebar-btn { display: none; width: 100%; padding: 12px; background: #f1f5f9; border: none; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--text-muted); cursor: pointer; }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .navbar { padding: 12px 16px; height: 60px; }
+            .navbar h1 { font-size: 1rem; max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .back-link span { display: none; } /* Hide text, keep arrow */
+            .back-link::after { content: 'Back'; display: inline; }
+            .menu-btn { display: block; }
+            
+            .sidebar { 
+                position: fixed; 
+                top: 0; 
+                right: -100%; 
+                width: 85%; 
+                max-width: 320px; 
+                height: 100%; 
+                z-index: 1000; 
+                transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+                box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+            }
+            .sidebar.open { right: 0; }
+            .overlay.open { display: block; }
+            .close-sidebar-btn { display: block; }
+            
+            .question-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+            .question-card { padding: 20px; margin-bottom: 20px; border-radius: 12px; }
+            .question-text { font-size: 1.2rem; margin-bottom: 24px; }
+            .question-header { margin-bottom: 16px; font-size: 0.75rem; }
+            
+            .nav-controls { gap: 12px; }
+            .btn { padding: 12px 16px; font-size: 0.9rem; }
+            
+            .palette { grid-template-columns: repeat(5, 1fr); padding: 16px; }
+        }
+            .scrollable-content { flex: 1; overflow-y: auto; padding: 40px; display: flex; flex-direction: column; align-items: center; width: 100%; box-sizing: border-box; }
+        .nav-controls { padding: 16px 32px; background: var(--bg-card); border-top: 1px solid var(--border); width: 100%; display: flex; justify-content: space-between; box-shadow: 0 -4px 20px rgba(0,0,0,0.05); z-index: 10; flex-shrink: 0; }
+        @media (max-width: 768px) {
+            .scrollable-content { padding: 16px; }
+            .nav-controls { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="cricket.html" class="back-link">&larr; <span>Menu</span></a>
+        <h1>Quiz 4: Officials & Duties</h1>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="timer" id="timer">00:00:00</div>
+            <button class="menu-btn" onclick="toggleSidebar()" aria-label="Toggle Menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <div class="main-container">
+        <div class="question-area"><div class="scrollable-content">
+            <div class="question-card">
+                <div class="question-header">
+                    <span id="q-number">Question 1</span>
+                    <span id="q-topic">Topic</span>
+                </div>
+                <div class="question-text" id="q-text">Loading...</div>
+                
+                <div class="controls" id="initial-controls">
+                    <button class="btn btn-primary" onclick="showAnswer()">Show Answer</button>
+                </div>
+
+                <div class="answer-section" id="answer-section">
+                    <div class="answer-text" id="a-text"></div>
+                    <div class="concepts-list">
+                        <h4>Key Concepts</h4>
+                        <ul id="concepts-list"></ul>
+                    </div>
+                    <div class="controls">
+                        <button class="btn btn-success" onclick="markQuestion(true)">I Knew This</button>
+                        <button class="btn btn-danger" onclick="markQuestion(false)">I Didn't Know</button>
+                    </div>
+                </div>
+            </div>
+            
+            </div><div class="nav-controls">
+                <button class="btn btn-outline" onclick="prevQuestion()">Previous</button>
+                <button class="btn btn-outline" onclick="nextQuestion()">Next</button>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <button class="close-sidebar-btn" onclick="toggleSidebar()">Close Menu &times;</button>
+            <div class="sidebar-header">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="score-val">0%</span>
+                        <span class="stat-label">Score</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="progress-val">0/0</span>
+                        <span class="stat-label">Progress</span>
+                    </div>
+                </div>
+            </div>
+            <div class="palette" id="palette"></div>
+        </div>
+    </div>
+
+    <script>
+
+
+        // Questions Data
+        const questions = [
+            // 1. Umpires - Before Match
+            { q: "What must umpires inspect before the match?", a: "The pitch, outfield, and ground conditions.", concepts: ["Ground inspection"] },
+            { q: "What equipment must umpires check?", a: "Stumps, bails, and the match ball(s).", concepts: ["Equipment check"] },
+            { q: "What ceremony do umpires conduct before play?", a: "The toss with both captains.", concepts: ["The Toss"] },
+            { q: "What documents must umpires confirm?", a: "Team sheets and playing eleven.", concepts: ["Team sheets"] },
+            { q: "What must umpires agree on with captains?", a: "Match timings, intervals, and ground-specific rules.", concepts: ["Timings", "Rules"] },
+            
+            // 2. Umpires - During Match
+            { q: "What is the umpire's primary role regarding dismissals?", a: "Adjudicate on appeals (LBW, caught, etc.).", concepts: ["Adjudication"] },
+            { q: "What events must umpires signal?", a: "Boundaries, extras, dismissals, and timeouts.", concepts: ["Signaling"] },
+            { q: "Who counts the deliveries in an over?", a: "The umpire at the bowler's end.", concepts: ["Counting"] },
+            { q: "Who monitors the condition of the ball?", a: "The umpires.", concepts: ["Ball condition"] },
+            { q: "What is the umpire's role regarding fair play?", a: "Prevent time-wasting and unsportsmanlike conduct.", concepts: ["Fair play"] },
+            { q: "Who checks for front-foot no-balls?", a: "The bowler's end umpire (and Third Umpire).", concepts: ["No-balls"] },
+            { q: "Who decides on light conditions?", a: "The umpires.", concepts: ["Light"] },
+            
+            // 3. Umpires - After Match
+            { q: "What must umpires confirm after the match?", a: "The final score and result with scorers.", concepts: ["Result confirmation"] },
+            { q: "What happens to the match ball after the game?", a: "Umpires collect and inspect it.", concepts: ["Ball collection"] },
+            { q: "What reports must umpires complete?", a: "Match reports on incidents or disciplinary matters.", concepts: ["Reporting"] },
+            
+            // 4. Third Umpire
+            { q: "What is the Third Umpire's primary tool?", a: "Television replays.", concepts: ["TV replays"] },
+            { q: "What decisions does the Third Umpire review?", a: "Run-outs, stumpings, catches, and boundaries.", concepts: ["Referrals"] },
+            { q: "What is the Third Umpire's role in DRS?", a: "Review player appeals for LBW and caught behind.", concepts: ["DRS"] },
+            { q: "What technology does the Third Umpire use?", a: "Hawk-Eye, Snickometer, Hot Spot, slow-motion replays.", concepts: ["Technology"] },
+            { q: "How does the Third Umpire communicate decisions?", a: "Through an earpiece and visual signal (red/green light).", concepts: ["Communication"] },
+            
+            // 5. Match Referee
+            { q: "What is the Match Referee's main responsibility?", a: "Ensure the match is played within the spirit of the game and laws.", concepts: ["Spirit of game"] },
+            { q: "Does the Match Referee make on-field decisions?", a: "No.", concepts: ["Off-field role"] },
+            { q: "What disciplinary powers does the Match Referee have?", a: "Impose fines, suspensions, or demerit points.", concepts: ["Discipline"] },
+            { q: "Who conducts pre-match briefings?", a: "The Match Referee.", concepts: ["Briefings"] },
+            { q: "Who approves changes to match schedules (e.g., weather delays)?", a: "The Match Referee.", concepts: ["Schedule changes"] },
+            
+            // 6. Captain's Duties
+            { q: "What is the captain's role at the toss?", a: "Participate and decide to bat or field.", concepts: ["Toss decision"] },
+            { q: "Who sets field placements?", a: "The captain.", concepts: ["Fielding"] },
+            { q: "Who decides bowling changes?", a: "The captain.", concepts: ["Bowling changes"] },
+            { q: "Who is responsible for the team's conduct?", a: "The captain.", concepts: ["Team conduct"] },
+            { q: "Who makes declarations in Test cricket?", a: "The captain.", concepts: ["Declaration"] },
+            { q: "Who decides the batting order?", a: "The captain.", concepts: ["Batting order"] },
+            
+            // 7. Coach's Duties
+            { q: "What is the coach's role regarding training?", a: "Develop programs to improve skills and fitness.", concepts: ["Training"] },
+            { q: "What is the coach's role in strategy?", a: "Analyze opposition and create game plans.", concepts: ["Strategy"] },
+            { q: "Does the coach make on-field decisions?", a: "No, they provide advice before/during breaks.", concepts: ["Advisory"] },
+            { q: "Who manages support staff?", a: "The head coach.", concepts: ["Management"] },
+            { q: "Who communicates with selectors?", a: "The coach.", concepts: ["Selection"] },
+            
+            // 8. Specific Official Duties
+            { q: "What is a 'Light Meter' used for?", a: "To measure ambient light to decide if it's safe to play.", concepts: ["Equipment"] },
+            { q: "When are team sheets exchanged?", a: "Before the toss.", concepts: ["Protocol"] },
+            { q: "Who signs the match report?", a: "Umpires and Match Referee.", concepts: ["Protocol"] },
+            { q: "What is the 'Soft Signal'?", a: "The on-field umpire's initial decision before referring to TV umpire (now largely removed).", concepts: ["Protocol"] },
+
+            // Extra Questions
+            { q: "What is the 'Spirit of Cricket'?", a: "A preamble to the laws emphasizing respect and fair play.", concepts: ["Values"] },
+            { q: "Can an umpire change their decision?", a: "Yes, if they realize a mistake immediately or after consultation.", concepts: ["Decision change"] },
+            { q: "What happens if an umpire gets injured?", a: "A reserve umpire takes their place.", concepts: ["Reserve umpire"] },
+            { q: "Who keeps the time during a match?", a: "The umpires.", concepts: ["Timekeeping"] },
+            { q: "What is the signal for the 'Last Hour' in Test cricket?", a: "Pointing to the wrist.", concepts: ["Signal"] },
+            { q: "Who is responsible for the pitch preparation?", a: "The ground staff, overseen by umpires.", concepts: ["Ground staff"] },
+            { q: "Can a captain ask for a ball change?", a: "They can request it, but umpires decide.", concepts: ["Ball change"] },
+            { q: "What is the penalty for slow over-rates?", a: "Fines and potential suspension for the captain.", concepts: ["Over-rate penalty"] },
+            { q: "Who signals 'Powerplay'?", a: "The umpire.", concepts: ["Powerplay signal"] }
+        ];
+
+        // State
+        let currentQuestion = 0;
+        let questionStatus = new Array(questions.length).fill('not-visited'); // not-visited, visited, correct, incorrect
+        let timerInterval;
+        let seconds = 0;
+        const STORAGE_KEY = 'quiz_progress_' + window.location.pathname;
+
+        function loadProgress() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    if (data.status && data.status.length === questions.length) {
+                        questionStatus = data.status;
+                    }
+                    if (typeof data.current === 'number') {
+                        currentQuestion = data.current;
+                    }
+                } catch (e) { console.error('Failed to load progress', e); }
+            }
+        }
+
+        function saveProgress() {
+            const data = {
+                status: questionStatus,
+                current: currentQuestion
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        // DOM Elements
+        const qNumber = document.getElementById('q-number');
+        const qTopic = document.getElementById('q-topic');
+        const qText = document.getElementById('q-text');
+        const aText = document.getElementById('a-text');
+        const conceptsList = document.getElementById('concepts-list');
+        const answerSection = document.getElementById('answer-section');
+        const initialControls = document.getElementById('initial-controls');
+        const palette = document.getElementById('palette');
+        const scoreVal = document.getElementById('score-val');
+        const progressVal = document.getElementById('progress-val');
+        const timerDisplay = document.getElementById('timer');
+
+        // Initialization
+        function init() {
+            loadProgress(); createPalette();
+            loadQuestion(0);
+            startTimer();
+            updateStats();
+        }
+
+        function createPalette() {
+            palette.innerHTML = '';
+            questions.forEach((_, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'palette-btn';
+                btn.textContent = index + 1;
+                btn.onclick = () => loadQuestion(index);
+                btn.id = `p-btn-${index}`;
+                palette.appendChild(btn);
+            });
+        }
+
+        function loadQuestion(index) {
+            currentQuestion = index; saveProgress();
+            const q = questions[index];
+            
+            qNumber.textContent = `Question ${index + 1}`;
+            qTopic.textContent = q.concepts[0] || 'General';
+            qText.textContent = q.q;
+            
+            // Reset UI
+            answerSection.classList.remove('visible');
+            initialControls.style.display = 'flex';
+            
+            // Update Palette
+            updatePalette();
+            
+            // Mark as visited if not already answered
+            if (questionStatus[index] === 'not-visited') {
+                questionStatus[index] = 'visited';
+            }
+            updatePalette();
+        }
+
+        function showAnswer() {
+            const q = questions[currentQuestion];
+            aText.textContent = q.a;
+            conceptsList.innerHTML = q.concepts.map(c => `<li>${c}</li>`).join('');
+            
+            initialControls.style.display = 'none';
+            answerSection.classList.add('visible');
+        }
+
+        function markQuestion(isCorrect) {
+            questionStatus[currentQuestion] = isCorrect ? 'correct' : 'incorrect'; saveProgress();
+            updatePalette();
+            updateStats();
+            
+            // Auto advance after short delay
+            setTimeout(() => {
+                if (currentQuestion < questions.length - 1) {
+                    nextQuestion();
+                }
+            }, 500);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                loadQuestion(currentQuestion + 1);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                loadQuestion(currentQuestion - 1);
+            }
+        }
+
+        function updatePalette() {
+            questions.forEach((_, i) => {
+                const btn = document.getElementById(`p-btn-${i}`);
+                btn.className = 'palette-btn';
+                if (i === currentQuestion) btn.classList.add('active');
+                if (questionStatus[i] !== 'not-visited') btn.classList.add(questionStatus[i]);
+            });
+        }
+
+        function updateStats() {
+            const answered = questionStatus.filter(s => s === 'correct' || s === 'incorrect').length;
+            const correct = questionStatus.filter(s => s === 'correct').length;
+            
+            progressVal.textContent = `${answered}/${questions.length}`;
+            scoreVal.textContent = answered === 0 ? '0%' : Math.round((correct / answered) * 100) + '%';
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                seconds++;
+                const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+                const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+                const s = (seconds % 60).toString().padStart(2, '0');
+                timerDisplay.textContent = `${h}:${m}:${s}`;
+            }, 1000);
+        }
+
+        // Start
+        init();
+
+    
+    
+
+        // Mobile Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
+
+

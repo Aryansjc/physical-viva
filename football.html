@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physical Education Viva - Football</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 32px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-link:hover { color: var(--primary); }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #ecfdf5;
+            color: var(--primary);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            padding-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="nav-link">&larr; Back to Main Menu</a>
+        <header>
+            <h1>Football Module</h1>
+            <p class="subtitle">Comprehensive preparation for Class 12 ISC Board. Select a chapter to begin.</p>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 1</span>
+                    <h2>Rules & Regulations</h2>
+                    <p>Laws of the Game, Duration, Scoring, Offside Rule, Fouls, Misconduct, and VAR.</p>
+                </div>
+                <a href="football-quiz1-rules.html" class="btn">Start Quiz</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 2</span>
+                    <h2>Dimensions & Equipment</h2>
+                    <p>Field measurements, Goal post specs, Ball weight/pressure, and Player equipment.</p>
+                </div>
+                <a href="football-quiz2-dimensions.html" class="btn">Start Quiz</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 3</span>
+                    <h2>Skills & Tactics</h2>
+                    <p>Passing, Dribbling, Shooting, Goalkeeping, Formations (4-4-2, etc.), and Team Tactics.</p>
+                </div>
+                <a href="football-quiz3-skills.html" class="btn">Start Quiz</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 4</span>
+                    <h2>General Knowledge</h2>
+                    <p>FIFA, World Cup History, Trophies, Terminology, and Famous Players.</p>
+                </div>
+                <a href="football-quiz4-general.html" class="btn">Start Quiz</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Physical Education Prep. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

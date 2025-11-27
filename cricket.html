@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physical Education Viva - Cricket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 32px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-link:hover { color: var(--primary); }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #eff6ff;
+            color: var(--primary);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            padding-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="nav-link">&larr; Back to Main Menu</a>
+        <header>
+            <h1>Cricket Module</h1>
+            <p class="subtitle">Comprehensive preparation for Class 12 ISC Board. Select a chapter to begin.</p>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 1</span>
+                    <h2>Knowledge & Strategies</h2>
+                    <p>Introduction, basic concepts, batting/bowling/fielding strategies, and performance improvement techniques.</p>
+                </div>
+                <a href="quiz1-basics.html" class="btn">Start Quiz</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 2</span>
+                    <h2>Rules & Field</h2>
+                    <p>Fundamental rules, toss, innings, scoring, dismissals, field layout diagrams, and fielding positions.</p>
+                </div>
+                <a href="quiz2-rules.html" class="btn">Start Quiz</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 3</span>
+                    <h2>Dimensions & Equipment</h2>
+                    <p>Field dimensions, pitch specifications, creases, stumps, bails, and equipment specs (bat, ball, pads).</p>
+                </div>
+                <a href="quiz3-dimensions.html" class="btn">Start Quiz</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 4</span>
+                    <h2>Officials & Duties</h2>
+                    <p>Roles of Umpires, Third Umpire, Match Referee, Captain, and Coach. Pre-match, during, and post-match duties.</p>
+                </div>
+                <a href="quiz4-officials.html" class="btn">Start Quiz</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 5</span>
+                    <h2>Laws & Governance</h2>
+                    <p>Suspensions, penalties, draws/ties, follow-on, forfeiture, power plays, DLS method, and anti-corruption.</p>
+                </div>
+                <a href="quiz5-laws.html" class="btn">Start Quiz</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 6</span>
+                    <h2>Skills & Techniques</h2>
+                    <p>Batting shots (front/back foot), bowling variations (pace/spin), fielding techniques, and wicket-keeping.</p>
+                </div>
+                <a href="quiz6-techniques.html" class="btn">Start Quiz</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 7</span>
+                    <h2>Signals & Terms</h2>
+                    <p>Umpire signals, extra runs, substitutes, danger area, and comprehensive glossary of cricket terms.</p>
+                </div>
+                <a href="quiz7-terms.html" class="btn">Start Quiz</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="badge">Chapter 8</span>
+                    <h2>Associations & Tournaments</h2>
+                    <p>ICC, BCCI, major cricket boards, international and domestic tournaments, and abbreviations.</p>
+                </div>
+                <a href="quiz8-associations.html" class="btn">Start Quiz</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Physical Education Prep. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physical Education Viva Prep</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary-blue: #3b82f6;
+            --primary-blue-dark: #2563eb;
+            --primary-green: #10b981;
+            --primary-green-dark: #059669;
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --shadow-hover: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            --radius: 24px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 60px;
+            font-weight: 500;
+        }
+
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            padding: 20px;
+        }
+
+        .sport-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 48px 32px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255,255,255,0.5);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sport-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 6px;
+            transition: height 0.3s ease;
+        }
+
+        .card-cricket::before { background: var(--primary-blue); }
+        .card-football::before { background: var(--primary-green); }
+
+        .sport-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .icon {
+            font-size: 4.5rem;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .sport-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .sport-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card-cricket .btn {
+            background-color: var(--primary-blue);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        .card-cricket:hover .btn { background-color: var(--primary-blue-dark); }
+
+        .card-football .btn {
+            background-color: var(--primary-green);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .card-football:hover .btn { background-color: var(--primary-green-dark); }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Viva Preparation</h1>
+        <p class="subtitle">Select your specialization to begin the interactive quiz session.</p>
+
+        <div class="selection-grid">
+            <!-- Cricket Card -->
+            <a href="cricket.html" class="sport-card card-cricket">
+                <div class="icon">🏏</div>
+                <div class="sport-title">Cricket</div>
+                <div class="sport-desc">Master the Gentleman's Game.<br>8 Chapters covering Rules, Skills & Tactics.</div>
+                <div class="btn">Enter Cricket Module</div>
+            </a>
+
+            <!-- Football Card -->
+            <a href="football.html" class="sport-card card-football">
+                <div class="icon">⚽</div>
+                <div class="sport-title">Football</div>
+                <div class="sport-desc">Dominate the Pitch.<br>4 Chapters covering FIFA Laws & Gameplay.</div>
+                <div class="btn">Enter Football Module</div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

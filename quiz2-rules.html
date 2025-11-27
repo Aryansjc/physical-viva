@@ -1,0 +1,433 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz 2: Rules & Field</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --radius: 16px;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-body); color: var(--text-main); margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        
+        /* Navbar */
+        .navbar { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; height: 70px; flex-shrink: 0; }
+        .navbar h1 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+        .back-link { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.2s; display: flex; align-items: center; gap: 4px; }
+        .back-link:hover { color: var(--primary); }
+        .timer { font-family: 'Inter', monospace; font-weight: 600; color: var(--primary); font-size: 1.1rem; background: #f1f5f9; padding: 4px 12px; border-radius: 100px; }
+        
+        /* Layout */
+        .main-container { display: flex; flex: 1; overflow: hidden; position: relative; }
+        .question-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        .question-card { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 40px; max-width: 800px; width: 100%; border: 1px solid var(--border); margin-bottom: 30px; }
+        .question-header { display: flex; justify-content: space-between; margin-bottom: 24px; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+        .question-text { font-size: 1.5rem; font-weight: 700; margin-bottom: 32px; color: var(--text-main); line-height: 1.4; }
+
+        /* Buttons */
+        .btn { padding: 12px 24px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; font-family: inherit; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { filter: brightness(90%); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: #f8fafc; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+
+        /* Answer Section */
+        .answer-section { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--border); display: none; animation: fadeIn 0.3s ease; }
+        .answer-section.visible { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .answer-text { font-size: 1.1rem; color: var(--text-main); margin-bottom: 24px; line-height: 1.6; }
+        .concepts-list { background: #f8fafc; padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary); margin-bottom: 24px; }
+        .concepts-list h4 { margin: 0 0 12px 0; color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .concepts-list ul { margin: 0; padding-left: 20px; color: var(--text-muted); }
+        .concepts-list li { margin-bottom: 4px; }
+
+        .controls { display: flex; gap: 12px; justify-content: center; }
+        .nav-controls { display: flex; width: 100%; max-width: 800px; justify-content: space-between; }
+
+        /* Sidebar */
+        .sidebar { width: 320px; background: var(--bg-card); border-left: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+        .sidebar-header { padding: 24px; border-bottom: 1px solid var(--border); }
+        .stats { display: flex; justify-content: space-around; }
+        .stat-item { text-align: center; }
+        .stat-value { font-weight: 800; font-size: 1.5rem; display: block; color: var(--text-main); }
+        .stat-label { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+
+        .palette { flex: 1; overflow-y: auto; padding: 24px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-content: start; }
+        .palette-btn { aspect-ratio: 1; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
+        .palette-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .palette-btn.active { border-color: var(--primary); background: white; box-shadow: 0 0 0 2px var(--primary); color: var(--primary); }
+        .palette-btn.correct { background: var(--success); color: white; border-color: var(--success); }
+        .palette-btn.incorrect { background: var(--danger); color: white; border-color: var(--danger); }
+        .palette-btn.visited { background: #e2e8f0; color: var(--text-main); }
+
+        /* Mobile Elements */
+        .menu-btn { display: none; background: transparent; border: none; cursor: pointer; color: var(--text-main); padding: 8px; border-radius: 8px; transition: background-color 0.2s; } .menu-btn:hover { background-color: #f1f5f9; } .menu-btn svg { display: block; }
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 900; backdrop-filter: blur(2px); }
+        .close-sidebar-btn { display: none; width: 100%; padding: 12px; background: #f1f5f9; border: none; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--text-muted); cursor: pointer; }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .navbar { padding: 12px 16px; height: 60px; }
+            .navbar h1 { font-size: 1rem; max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .back-link span { display: none; } /* Hide text, keep arrow */
+            .back-link::after { content: 'Back'; display: inline; }
+            .menu-btn { display: block; }
+            
+            .sidebar { 
+                position: fixed; 
+                top: 0; 
+                right: -100%; 
+                width: 85%; 
+                max-width: 320px; 
+                height: 100%; 
+                z-index: 1000; 
+                transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+                box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+            }
+            .sidebar.open { right: 0; }
+            .overlay.open { display: block; }
+            .close-sidebar-btn { display: block; }
+            
+            .question-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+            .question-card { padding: 20px; margin-bottom: 20px; border-radius: 12px; }
+            .question-text { font-size: 1.2rem; margin-bottom: 24px; }
+            .question-header { margin-bottom: 16px; font-size: 0.75rem; }
+            
+            .nav-controls { gap: 12px; }
+            .btn { padding: 12px 16px; font-size: 0.9rem; }
+            
+            .palette { grid-template-columns: repeat(5, 1fr); padding: 16px; }
+        }
+            .scrollable-content { flex: 1; overflow-y: auto; padding: 40px; display: flex; flex-direction: column; align-items: center; width: 100%; box-sizing: border-box; }
+        .nav-controls { padding: 16px 32px; background: var(--bg-card); border-top: 1px solid var(--border); width: 100%; display: flex; justify-content: space-between; box-shadow: 0 -4px 20px rgba(0,0,0,0.05); z-index: 10; flex-shrink: 0; }
+        @media (max-width: 768px) {
+            .scrollable-content { padding: 16px; }
+            .nav-controls { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="cricket.html" class="back-link">&larr; <span>Menu</span></a>
+        <h1>Quiz 2: Rules & Field</h1>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="timer" id="timer">00:00:00</div>
+            <button class="menu-btn" onclick="toggleSidebar()" aria-label="Toggle Menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <div class="main-container">
+        <div class="question-area"><div class="scrollable-content">
+            <div class="question-card">
+                <div class="question-header">
+                    <span id="q-number">Question 1</span>
+                    <span id="q-topic">Topic</span>
+                </div>
+                <div class="question-text" id="q-text">Loading...</div>
+                
+                <div class="controls" id="initial-controls">
+                    <button class="btn btn-primary" onclick="showAnswer()">Show Answer</button>
+                </div>
+
+                <div class="answer-section" id="answer-section">
+                    <div class="answer-text" id="a-text"></div>
+                    <div class="concepts-list">
+                        <h4>Key Concepts</h4>
+                        <ul id="concepts-list"></ul>
+                    </div>
+                    <div class="controls">
+                        <button class="btn btn-success" onclick="markQuestion(true)">I Knew This</button>
+                        <button class="btn btn-danger" onclick="markQuestion(false)">I Didn't Know</button>
+                    </div>
+                </div>
+            </div>
+            
+            </div><div class="nav-controls">
+                <button class="btn btn-outline" onclick="prevQuestion()">Previous</button>
+                <button class="btn btn-outline" onclick="nextQuestion()">Next</button>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <button class="close-sidebar-btn" onclick="toggleSidebar()">Close Menu &times;</button>
+            <div class="sidebar-header">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="score-val">0%</span>
+                        <span class="stat-label">Score</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="progress-val">0/0</span>
+                        <span class="stat-label">Progress</span>
+                    </div>
+                </div>
+            </div>
+            <div class="palette" id="palette"></div>
+        </div>
+    </div>
+
+    <script>
+
+
+        // Questions Data
+        const questions = [
+            // 1. The Toss
+            { q: "When does the toss take place?", a: "Before the match begins.", concepts: ["Pre-match"] },
+            { q: "Who participates in the toss?", a: "The two captains.", concepts: ["Captains"] },
+            { q: "What does the winner of the toss decide?", a: "Whether to bat or field first.", concepts: ["Bat or Field"] },
+            { q: "Why is the toss important?", a: "It can influence the outcome based on pitch and weather conditions.", concepts: ["Pitch conditions", "Weather"] },
+            
+            // 2. Innings Structure
+            { q: "How many innings per team in a Test match?", a: "Two innings.", concepts: ["Test match", "2 innings"] },
+            { q: "How many innings per team in limited-overs cricket?", a: "One innings.", concepts: ["ODI/T20", "1 innings"] },
+            { q: "When does an innings end (3 reasons)?", a: "1. Ten batsmen dismissed. 2. Captain declares. 3. Allotted overs completed.", concepts: ["10 wickets", "Declaration", "Overs"] },
+            { q: "What happens if all batsmen are dismissed before overs are done in limited-overs?", a: "The innings ends immediately.", concepts: ["All out"] },
+            
+            // 3. Scoring Runs
+            { q: "What is the primary way to score runs?", a: "Running between the wickets after hitting the ball.", concepts: ["Running"] },
+            { q: "What are 'extras'?", a: "Runs scored not from the bat (wides, no-balls, byes, leg-byes).", concepts: ["Sundries"] },
+            { q: "Define a boundary four.", a: "The ball crosses the boundary line after bouncing.", concepts: ["4 runs", "Bounce"] },
+            { q: "Define a boundary six.", a: "The ball clears the boundary line without bouncing.", concepts: ["6 runs", "No bounce"] },
+            { q: "When is a run considered complete?", a: "When the batsman crosses the popping crease at the opposite end.", concepts: ["Popping crease"] },
+            
+            // 4. Dismissals
+            { q: "What is 'Bowled'?", a: "The ball hits the stumps and dislodges the bails.", concepts: ["Stumps hit", "Bails off"] },
+            { q: "What is 'Caught'?", a: "A fielder catches the ball on the full after it hits the bat or glove.", concepts: ["No bounce", "Bat/Glove"] },
+            { q: "What is 'LBW'?", a: "Leg Before Wicket - ball hits the pad in line and would have hit stumps.", concepts: ["Pad", "In line"] },
+            { q: "What is 'Run Out'?", a: "Batsman fails to make the crease before the wicket is put down while running.", concepts: ["Out of crease", "Running"] },
+            { q: "What is 'Stumped'?", a: "Wicket-keeper puts down wicket while batsman is out of crease not attempting a run.", concepts: ["Keeper", "No run"] },
+            { q: "What is 'Hit Wicket'?", a: "Batsman breaks the wicket with body or bat while playing a shot.", concepts: ["Self-dismissal"] },
+            { q: "What is 'Handled the Ball'?", a: "Deliberately touching the ball with a hand not holding the bat.", concepts: ["Illegal touch"] },
+            { q: "What is 'Obstructing the Field'?", a: "Deliberately getting in the way of a fielder.", concepts: ["Obstruction"] },
+            { q: "What is 'Timed Out'?", a: "New batsman takes more than 3 minutes to arrive at the crease.", concepts: ["3 minutes"] },
+            { q: "Who makes the final decision on dismissals?", a: "The umpire (unless reviewed).", concepts: ["Umpire"] },
+            
+            // 5. Overs and Bowling
+            { q: "How many deliveries in an over?", a: "Six legal deliveries.", concepts: ["6 balls"] },
+            { q: "What happens after an over is completed?", a: "The bowler changes to the opposite end.", concepts: ["Change ends"] },
+            { q: "Can a bowler bowl two consecutive overs?", a: "No, they must alternate ends.", concepts: ["No consecutive overs"] },
+            { q: "Where must the bowler's front foot land?", a: "Behind the popping crease.", concepts: ["No-ball rule"] },
+            
+            // 6. Field Layout
+            { q: "What is the typical diameter of a cricket field?", a: "137-150 meters (450-500 feet).", concepts: ["Diameter"] },
+            { q: "What marks the outer edge of the field?", a: "The boundary line (rope or paint).", concepts: ["Boundary"] },
+            { q: "Where is the pitch located?", a: "At the center of the field.", concepts: ["Center"] },
+            { q: "What are the dimensions of the pitch?", a: "22 yards long, 10 feet wide.", concepts: ["22 yards", "10 feet"] },
+            
+            // 7. Fielding Positions - Off-Side
+            { q: "Where is 'First Slip' positioned?", a: "Behind the batsman on the off-side, closest to the wicket-keeper.", concepts: ["Behind", "Off-side"] },
+            { q: "What is the role of 'Gully'?", a: "Catches edges and deflections between slips and point.", concepts: ["Between slips and point"] },
+            { q: "Where is 'Point' located?", a: "Square of the wicket on the off-side.", concepts: ["Square", "Off-side"] },
+            { q: "What is the difference between 'Point' and 'Backward Point'?", a: "Backward point is behind the popping crease line; Point is square.", concepts: ["Angle"] },
+            { q: "Where is 'Cover' positioned?", a: "On the off-side, between point and mid-off.", concepts: ["Key position"] },
+            { q: "Where is 'Mid-Off'?", a: "Straight of the bowler on the off-side.", concepts: ["Straight", "Off-side"] },
+            { q: "Where is 'Long Off'?", a: "On the boundary behind the bowler on the off-side.", concepts: ["Boundary", "Straight"] },
+            { q: "Where is 'Third Man'?", a: "On the boundary behind the wicket-keeper on the off-side.", concepts: ["Boundary", "Behind"] },
+            
+            // 8. Fielding Positions - Leg-Side
+            { q: "Where is 'Fine Leg'?", a: "Behind square on the leg-side boundary.", concepts: ["Boundary", "Behind square"] },
+            { q: "Where is 'Square Leg'?", a: "Square of the wicket on the leg-side.", concepts: ["Square", "Leg-side"] },
+            { q: "Where is 'Mid-Wicket'?", a: "Between square leg and mid-on.", concepts: ["Leg-side"] },
+            { q: "Where is 'Mid-On'?", a: "Straight of the bowler on the leg-side.", concepts: ["Straight", "Leg-side"] },
+            { q: "Where is 'Long On'?", a: "On the boundary behind the bowler on the leg-side.", concepts: ["Boundary", "Straight"] },
+            { q: "Where is 'Deep Square Leg'?", a: "On the boundary, square of the wicket on the leg-side.", concepts: ["Boundary"] },
+            
+            // 9. Close Catching Positions
+            { q: "Where is 'Silly Point'?", a: "Very close to the batsman on the off-side.", concepts: ["Close in", "Off-side"] },
+            { q: "Where is 'Short Leg'?", a: "Very close to the batsman on the leg-side.", concepts: ["Close in", "Leg-side"] },
+            { q: "What is the purpose of 'Leg Slip'?", a: "To catch deflections off pads/gloves on the leg side.", concepts: ["Behind", "Leg-side"] },
+            { q: "Where is 'Silly Mid-Off'?", a: "Close fielding position in front of the batsman on the off-side.", concepts: ["Close in", "Front"] },
+            
+            // Extra Questions
+            { q: "What is a 'Cow Corner'?", a: "A fielding position on the boundary between deep mid-wicket and long-on.", concepts: ["Slang", "Boundary"] },
+            { q: "What is the '30-yard circle'?", a: "An oval marking fielding restrictions in limited-overs cricket.", concepts: ["Fielding restrictions"] },
+            { q: "What is a 'Free Hit'?", a: "A delivery where the batsman cannot be dismissed (except run out) following a no-ball.", concepts: ["No-ball penalty"] },
+            { q: "Can a fielder stand on the pitch?", a: "No, they must avoid damaging the protected area.", concepts: ["Protected area"] },
+            { q: "What is the maximum number of fielders allowed on the leg side?", a: "Five.", concepts: ["Fielding restriction"] },
+            { q: "What is the maximum number of fielders allowed behind square on the leg side?", a: "Two.", concepts: ["Safety rule", "Bodyline"] },
+            { q: "Who is the only fielder allowed to wear gloves?", a: "The wicket-keeper.", concepts: ["Gloves"] },
+            { q: "Can a fielder use a cap to field the ball?", a: "No, it results in 5 penalty runs.", concepts: ["Illegal fielding"] },
+            { q: "What happens if the ball hits a helmet placed on the ground?", a: "5 penalty runs are awarded to the batting team.", concepts: ["Penalty runs"] },
+            { q: "What is 'Deep Extra Cover'?", a: "A boundary position on the off-side between deep cover and long-off.", concepts: ["Boundary"] }
+        ];
+
+        // State
+        let currentQuestion = 0;
+        let questionStatus = new Array(questions.length).fill('not-visited'); // not-visited, visited, correct, incorrect
+        let timerInterval;
+        let seconds = 0;
+        const STORAGE_KEY = 'quiz_progress_' + window.location.pathname;
+
+        function loadProgress() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    if (data.status && data.status.length === questions.length) {
+                        questionStatus = data.status;
+                    }
+                    if (typeof data.current === 'number') {
+                        currentQuestion = data.current;
+                    }
+                } catch (e) { console.error('Failed to load progress', e); }
+            }
+        }
+
+        function saveProgress() {
+            const data = {
+                status: questionStatus,
+                current: currentQuestion
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        // DOM Elements
+        const qNumber = document.getElementById('q-number');
+        const qTopic = document.getElementById('q-topic');
+        const qText = document.getElementById('q-text');
+        const aText = document.getElementById('a-text');
+        const conceptsList = document.getElementById('concepts-list');
+        const answerSection = document.getElementById('answer-section');
+        const initialControls = document.getElementById('initial-controls');
+        const palette = document.getElementById('palette');
+        const scoreVal = document.getElementById('score-val');
+        const progressVal = document.getElementById('progress-val');
+        const timerDisplay = document.getElementById('timer');
+
+        // Initialization
+        function init() {
+            loadProgress(); createPalette();
+            loadQuestion(0);
+            startTimer();
+            updateStats();
+        }
+
+        function createPalette() {
+            palette.innerHTML = '';
+            questions.forEach((_, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'palette-btn';
+                btn.textContent = index + 1;
+                btn.onclick = () => loadQuestion(index);
+                btn.id = `p-btn-${index}`;
+                palette.appendChild(btn);
+            });
+        }
+
+        function loadQuestion(index) {
+            currentQuestion = index; saveProgress();
+            const q = questions[index];
+            
+            qNumber.textContent = `Question ${index + 1}`;
+            qTopic.textContent = q.concepts[0] || 'General';
+            qText.textContent = q.q;
+            
+            // Reset UI
+            answerSection.classList.remove('visible');
+            initialControls.style.display = 'flex';
+            
+            // Update Palette
+            updatePalette();
+            
+            // Mark as visited if not already answered
+            if (questionStatus[index] === 'not-visited') {
+                questionStatus[index] = 'visited';
+            }
+            updatePalette();
+        }
+
+        function showAnswer() {
+            const q = questions[currentQuestion];
+            aText.textContent = q.a;
+            conceptsList.innerHTML = q.concepts.map(c => `<li>${c}</li>`).join('');
+            
+            initialControls.style.display = 'none';
+            answerSection.classList.add('visible');
+        }
+
+        function markQuestion(isCorrect) {
+            questionStatus[currentQuestion] = isCorrect ? 'correct' : 'incorrect'; saveProgress();
+            updatePalette();
+            updateStats();
+            
+            // Auto advance after short delay
+            setTimeout(() => {
+                if (currentQuestion < questions.length - 1) {
+                    nextQuestion();
+                }
+            }, 500);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                loadQuestion(currentQuestion + 1);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                loadQuestion(currentQuestion - 1);
+            }
+        }
+
+        function updatePalette() {
+            questions.forEach((_, i) => {
+                const btn = document.getElementById(`p-btn-${i}`);
+                btn.className = 'palette-btn';
+                if (i === currentQuestion) btn.classList.add('active');
+                if (questionStatus[i] !== 'not-visited') btn.classList.add(questionStatus[i]);
+            });
+        }
+
+        function updateStats() {
+            const answered = questionStatus.filter(s => s === 'correct' || s === 'incorrect').length;
+            const correct = questionStatus.filter(s => s === 'correct').length;
+            
+            progressVal.textContent = `${answered}/${questions.length}`;
+            scoreVal.textContent = answered === 0 ? '0%' : Math.round((correct / answered) * 100) + '%';
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                seconds++;
+                const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+                const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+                const s = (seconds % 60).toString().padStart(2, '0');
+                timerDisplay.textContent = `${h}:${m}:${s}`;
+            }, 1000);
+        }
+
+        // Start
+        init();
+
+    
+    
+
+        // Mobile Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
+
+
